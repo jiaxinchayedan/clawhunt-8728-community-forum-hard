@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我的帖子 · 松涧桌游社社区论坛 · Visual Coding 网站开发 · 困难</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/board.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">松涧桌游社</a>
+    <nav class="nav">
+      <a class="nav-link" href="index.html">主题列表</a>
+      <a class="nav-link" href="compose.html">发帖与回复</a>
+      <a class="nav-link is-active" href="mine.html">我的帖子</a>
+    </nav>
+    <span class="me">当前用户：苔米</span>
+  </div>
+</header>
+
+<main class="page">
+  <div class="page-head">
+    <h1>我的帖子</h1>
+    <span class="sub">苔米发布的主题与回复过的帖子，存在本机浏览器里</span>
+  </div>
+
+  <section class="mine-section">
+    <h2>我发布的主题 <span id="my-threads-count"></span></h2>
+    <ul class="thread-list" id="my-threads"></ul>
+    <div class="empty" id="my-threads-empty" hidden>
+      <p>你还没有发布过主题。</p>
+      <a class="btn" href="compose.html">去发帖</a>
+    </div>
+  </section>
+
+  <section class="mine-section">
+    <h2>我回复过的 <span id="my-replies-count"></span></h2>
+    <ul class="thread-list" id="my-replies"></ul>
+    <div class="empty" id="my-replies-empty" hidden>
+      <p>你还没有回复过帖子。</p>
+      <a class="btn ghost" href="index.html">去主题列表看看</a>
+    </div>
+  </section>
+</main>
+
+<script src="src/threads_data.js"></script>
+<script src="src/forum_store.js"></script>
+<script>
+(function () {
+  "use strict";
+  var store = window.ForumStore;
+  var esc = store.esc;
+  var me = store.getCurrentUser();
+  var threads = store.getThreads();
+
+  var authored = store.sortThreads(threads.filter(function (t) { return t.author === me; }), "last");
+  var replied = store.sortThreads(threads.filter(function (t) {
+    return t.floors.some(function (f) { return f.floor > 1 && f.author === me; });
+  }), "last");
+
+  var mineEl = document.getElementById("my-threads");
+  var mineEmpty = document.getElementById("my-threads-empty");
+  document.getElementById("my-threads-count").textContent = "共 " + authored.length + " 个";
+  mineEl.innerHTML = authored.map(function (t) { return store.rowHtml(t); }).join("");
+  mineEl.hidden = authored.length === 0;
+  mineEmpty.hidden = authored.length > 0;
+
+  var repliesEl = document.getElementById("my-replies");
+  var repliesEmpty = document.getElementById("my-replies-empty");
+  document.getElementById("my-replies-count").textContent = "共 " + replied.length + " 个";
+  repliesEl.innerHTML = replied.map(function (t) {
+    var mine = t.floors.filter(function (f) { return f.floor > 1 && f.author === me; });
+    var last = mine[mine.length - 1];
+    var extra = '<div class="my-reply"><b>我在 ' + last.floor + ' 楼回复</b>：' + esc(store.clip(last.content, 60)) + '</div>';
+    return store.rowHtml(t, extra);
+  }).join("");
+  repliesEl.hidden = replied.length === 0;
+  repliesEmpty.hidden = replied.length > 0;
+})();
+</script>
+</body>
+</html>

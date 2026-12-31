@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+<rect width="600" height="400" fill="#e6eef2"/>
+<circle cx="417" cy="116" r="124" fill="#a8c4d0" opacity="0.55"/>
+<circle cx="164" cy="372" r="6" fill="#a8c4d0" opacity="0.5"/>
+<circle cx="110" cy="229" r="3" fill="#a8c4d0" opacity="0.5"/>
+<circle cx="212" cy="98" r="5" fill="#a8c4d0" opacity="0.5"/>
+<circle cx="126" cy="251" r="5" fill="#a8c4d0" opacity="0.5"/>
+<circle cx="558" cy="131" r="6" fill="#a8c4d0" opacity="0.5"/>
+<circle cx="238" cy="305" r="6" fill="#a8c4d0" opacity="0.5"/>
+<circle cx="511" cy="256" r="5" fill="#a8c4d0" opacity="0.5"/>
+<circle cx="351" cy="80" r="3" fill="#a8c4d0" opacity="0.5"/>
+<circle cx="194" cy="181" r="6" fill="#a8c4d0" opacity="0.5"/>
+<circle cx="100" cy="277" r="4" fill="#a8c4d0" opacity="0.5"/>
+<circle cx="388" cy="138" r="5" fill="#a8c4d0" opacity="0.5"/>
+<circle cx="448" cy="270" r="4" fill="#a8c4d0" opacity="0.5"/>
+<circle cx="153" cy="376" r="4" fill="#a8c4d0" opacity="0.5"/>
+<circle cx="401" cy="256" r="3" fill="#a8c4d0" opacity="0.5"/>
+<circle cx="534" cy="142" r="3" fill="#a8c4d0" opacity="0.5"/>
+<circle cx="506" cy="26" r="7" fill="#a8c4d0" opacity="0.5"/>
+<ellipse cx="300" cy="322" rx="176" ry="18" fill="#a8c4d0" opacity="0.6"/>
+<g transform="rotate(-14 228 212)">
+<rect x="160.0" y="144.0" width="136" height="136" rx="24.5" fill="#ffffff" stroke="#1f2f36" stroke-width="3"/>
+<circle cx="198.1" cy="182.1" r="11.6" fill="#3d6b7d"/>
+<circle cx="257.9" cy="241.9" r="11.6" fill="#3d6b7d"/>
+</g>
+<g transform="rotate(12 376 228)">
+<rect x="316.0" y="168.0" width="120" height="120" rx="21.6" fill="#3d6b7d" stroke="#1f2f36" stroke-width="3"/>
+<circle cx="349.6" cy="201.6" r="10.2" fill="#ffffff"/>
+<circle cx="402.4" cy="201.6" r="10.2" fill="#ffffff"/>
+<circle cx="349.6" cy="254.4" r="10.2" fill="#ffffff"/>
+<circle cx="402.4" cy="254.4" r="10.2" fill="#ffffff"/>
+</g>
+</svg>

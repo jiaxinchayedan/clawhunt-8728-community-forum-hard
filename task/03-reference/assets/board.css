@@ -1,0 +1,205 @@
+/* 松涧桌游社社区论坛 · 全站样式（零构建、零外链，字体走系统字体栈） */
+:root {
+  --bg: #f4f1ea;
+  --card: #ffffff;
+  --line: #e2ddd0;
+  --ink: #22302a;
+  --muted: #5b6b62;
+  --brand: #2f5d4a;
+  --brand-soft: #e8f0e6;
+  --floor-chip: #eef3ee;
+  --solved: #2f6b4f;
+  --open: #b3541e;
+  --quote-text: #56655c;
+  --quote-line: #c9d6cc;
+  --quote-bg: #f6f8f5;
+  --error: #b3261e;
+  --content: 1120px;
+}
+
+* { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.7 -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+
+a { color: var(--brand); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+h1, h2, p { margin: 0; }
+
+/* 顶栏 */
+.topbar { background: var(--brand); }
+.topbar-inner {
+  max-width: var(--content);
+  height: 56px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+.brand { color: #fff; font-size: 18px; font-weight: 700; }
+.brand:hover { text-decoration: none; }
+.nav { display: flex; gap: 20px; }
+.nav-link { color: #d7e5dc; font-size: 14px; padding: 3px 0; border-bottom: 3px solid transparent; }
+.nav-link:hover { color: #fff; text-decoration: none; }
+.nav-link.is-active { color: #fff; font-weight: 700; border-bottom-color: #fff; }
+.me { margin-left: auto; color: #d7e5dc; font-size: 13px; }
+
+/* 页面骨架 */
+.page { max-width: var(--content); margin: 0 auto; padding: 20px; }
+.page-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 12px; }
+.page-head h1 { font-size: 22px; line-height: 1.4; }
+.page-head .sub { color: var(--muted); font-size: 13px; }
+
+.btn {
+  display: inline-block;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.7;
+  padding: 5px 18px;
+  border: 1px solid var(--brand);
+  border-radius: 6px;
+  background: var(--brand);
+  color: #fff;
+  cursor: pointer;
+}
+.btn:hover { text-decoration: none; filter: brightness(1.08); }
+.btn.ghost { background: #fff; color: var(--brand); }
+
+.tag, .badge, .floor-no { display: inline-block; padding: 0 10px; border-radius: 11px; font-size: 13px; line-height: 22px; white-space: nowrap; }
+.tag { background: var(--brand-soft); color: var(--brand); }
+.badge { color: #fff; }
+.badge.is-solved { background: var(--solved); }
+.badge.is-open { background: var(--open); }
+
+/* 列表页：筛选条与主题列表 */
+.filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 12px;
+  padding: 10px 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.filters label { display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--muted); }
+.filters select {
+  font: inherit;
+  font-size: 14px;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+}
+.hit { margin-left: auto; font-size: 14px; }
+.hit strong { color: var(--brand); font-size: 16px; }
+.sort { display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--muted); }
+.sort button {
+  font: inherit;
+  font-size: 14px;
+  padding: 4px 12px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--muted);
+  cursor: pointer;
+}
+.sort button:first-of-type { border-radius: 6px 0 0 6px; }
+.sort button:last-of-type { border-radius: 0 6px 6px 0; border-left: 0; }
+.sort button[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+
+.thread-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.thread {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.thumb { flex: none; display: block; width: 96px; height: 64px; border: 1px solid var(--line); border-radius: 6px; object-fit: cover; }
+.thumb-empty { display: flex; align-items: center; justify-content: center; background: var(--brand-soft); color: var(--brand); font-size: 22px; font-weight: 700; }
+.thread-body { flex: 1; min-width: 0; }
+.thread-title { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.thread-title a { font-size: 16px; font-weight: 700; color: var(--ink); }
+.thread-title a:hover { color: var(--brand); }
+.thread-meta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 4px; color: var(--muted); font-size: 13px; }
+.thread-meta b { color: var(--ink); font-weight: 600; }
+
+.empty { padding: 36px 20px; text-align: center; color: var(--muted); background: var(--card); border: 1px dashed var(--line); border-radius: 10px; }
+.empty p { margin-bottom: 12px; }
+
+/* 详情页：楼层列表 + 右侧信息与回复 */
+.detail { display: flex; align-items: flex-start; gap: 24px; }
+.detail-main { flex: 1; min-width: 0; }
+.detail-side { flex: none; width: 336px; position: sticky; top: 16px; display: flex; flex-direction: column; gap: 12px; }
+.crumb { margin-bottom: 6px; color: var(--muted); font-size: 13px; }
+.detail-head h1 { margin-bottom: 8px; font-size: 22px; line-height: 1.4; }
+.detail-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; color: var(--muted); font-size: 13px; }
+.detail-meta b { color: var(--ink); font-weight: 600; }
+.floors { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.floor { padding: 12px 16px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+.floor-head { display: flex; align-items: center; gap: 10px; }
+.avatar { flex: none; display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: var(--brand); color: #fff; font-size: 15px; }
+.floor-author { font-weight: 700; }
+.floor-no { background: var(--floor-chip); color: var(--brand); }
+.floor-time { margin-left: auto; color: var(--muted); font-size: 13px; }
+.floor-content { margin-top: 8px; white-space: pre-wrap; }
+.quote {
+  margin: 8px 0 0;
+  padding: 8px 12px;
+  border-left: 3px solid var(--quote-line);
+  border-radius: 0 6px 6px 0;
+  background: var(--quote-bg);
+  color: var(--quote-text);
+  font-size: 14px;
+}
+
+.card { padding: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+.card h2 { margin-bottom: 8px; font-size: 15px; }
+.cover { display: block; width: 100%; aspect-ratio: 3 / 2; margin-bottom: 12px; border: 1px solid var(--line); border-radius: 8px; object-fit: cover; }
+.cover-empty { display: flex; align-items: center; justify-content: center; background: var(--brand-soft); color: var(--brand); font-size: 48px; font-weight: 700; }
+.info-row { display: flex; justify-content: space-between; padding: 3px 0; font-size: 14px; }
+.info-row span { color: var(--muted); font-size: 13px; }
+.card > .btn { width: 100%; margin-top: 8px; }
+
+.field { margin-bottom: 8px; }
+.field label { display: block; margin-bottom: 4px; color: var(--muted); font-size: 13px; }
+.field input, .field select, .field textarea {
+  width: 100%;
+  font: inherit;
+  font-size: 14px;
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+}
+.field textarea { min-height: 60px; resize: vertical; }
+.field.has-error input, .field.has-error select, .field.has-error textarea { border-color: var(--error); }
+.error { margin-top: 4px; color: var(--error); font-size: 13px; }
+.error:empty { display: none; }
+.ok { margin-top: 8px; color: var(--solved); font-size: 13px; }
+
+/* 发帖页 */
+.compose { max-width: 720px; }
+.compose .card { padding: 20px; }
+.compose .field textarea { min-height: 200px; }
+.hint { margin-bottom: 14px; color: var(--muted); font-size: 13px; }
+
+/* 我的帖子 */
+.mine-section { margin-bottom: 20px; }
+.mine-section h2 { display: flex; align-items: baseline; gap: 8px; margin-bottom: 10px; font-size: 16px; }
+.mine-section h2 span { color: var(--muted); font-size: 13px; font-weight: 400; }
+.my-reply { margin-top: 6px; padding: 6px 10px; border-left: 3px solid var(--brand-soft); border-radius: 0 6px 6px 0; background: var(--bg); font-size: 14px; }
+.my-reply b { color: var(--brand); }

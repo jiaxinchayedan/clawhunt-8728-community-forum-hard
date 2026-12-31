@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>发帖与回复 · 松涧桌游社社区论坛 · Visual Coding 网站开发 · 困难</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/board.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">松涧桌游社</a>
+    <nav class="nav">
+      <a class="nav-link" href="index.html">主题列表</a>
+      <a class="nav-link is-active" href="compose.html">发帖与回复</a>
+      <a class="nav-link" href="mine.html">我的帖子</a>
+    </nav>
+    <span class="me">当前用户：苔米</span>
+  </div>
+</header>
+
+<main class="page">
+  <div class="page-head">
+    <h1>发帖与回复</h1>
+    <span class="sub">在这里发新主题；回复请点进帖子，在详情页右侧的回复框进行</span>
+  </div>
+
+  <div class="compose">
+    <form class="card" id="compose-form" novalidate>
+      <p class="hint">标题 4–40 字，正文 10–2000 字，版块必选。发布后进入我的帖子。</p>
+
+      <div class="field" id="title-field">
+        <label for="title">标题</label>
+        <input type="text" id="title" autocomplete="off">
+        <p class="error" id="title-error" role="alert"></p>
+      </div>
+
+      <div class="field" id="board-field">
+        <label for="board">版块</label>
+        <select id="board">
+          <option value="">请选择版块</option>
+        </select>
+        <p class="error" id="board-error" role="alert"></p>
+      </div>
+
+      <div class="field" id="content-field">
+        <label for="content">正文</label>
+        <textarea id="content" placeholder="说说你要问的、约的或复盘的……"></textarea>
+        <p class="error" id="content-error" role="alert"></p>
+      </div>
+
+      <button type="submit" class="btn">发布主题</button>
+    </form>
+  </div>
+</main>
+
+<script src="src/threads_data.js"></script>
+<script src="src/forum_store.js"></script>
+<script>
+(function () {
+  "use strict";
+  var store = window.ForumStore;
+  var form = document.getElementById("compose-form");
+  var titleInput = document.getElementById("title");
+  var boardSelect = document.getElementById("board");
+  var contentInput = document.getElementById("content");
+  var fields = {
+    title: { wrap: document.getElementById("title-field"), error: document.getElementById("title-error") },
+    board: { wrap: document.getElementById("board-field"), error: document.getElementById("board-error") },
+    content: { wrap: document.getElementById("content-field"), error: document.getElementById("content-error") }
+  };
+
+  store.getBoards().forEach(function (board) {
+    var option = document.createElement("option");
+    option.value = board;
+    option.textContent = board;
+    boardSelect.appendChild(option);
+  });
+
+  function showError(name, message) {
+    fields[name].error.textContent = message;
+    fields[name].wrap.classList.toggle("has-error", Boolean(message));
+  }
+
+  function readForm() {
+    return { title: titleInput.value, board: boardSelect.value, content: contentInput.value };
+  }
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    var input = readForm();
+    var errors = store.validateThread(input);
+    showError("title", errors.title);
+    showError("board", errors.board);
+    showError("content", errors.content);
+    if (errors.title || errors.board || errors.content) return;
+    store.createThread(input);
+    window.location.href = "mine.html";
+  });
+
+  titleInput.addEventListener("input", function () { showError("title", ""); });
+  boardSelect.addEventListener("change", function () { showError("board", ""); });
+  contentInput.addEventListener("input", function () { showError("content", ""); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>主题列表 · 松涧桌游社社区论坛 · Visual Coding 网站开发 · 困难</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/board.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">松涧桌游社</a>
+    <nav class="nav">
+      <a class="nav-link is-active" href="index.html">主题列表</a>
+      <a class="nav-link" href="compose.html">发帖与回复</a>
+      <a class="nav-link" href="mine.html">我的帖子</a>
+    </nav>
+    <span class="me">当前用户：苔米</span>
+  </div>
+</header>
+
+<main class="page">
+  <div class="page-head">
+    <h1>主题列表</h1>
+    <span class="sub">规则答疑、约局拼桌、战报复盘、社团事务</span>
+  </div>
+
+  <section class="filters" id="filters" aria-label="筛选与排序">
+    <label for="board-filter">版块
+      <select id="board-filter">
+        <option value="">全部版块</option>
+      </select>
+    </label>
+    <label for="open-only"><input type="checkbox" id="open-only"> 只看未解决</label>
+    <span class="hit">命中 <strong id="hit-count">0</strong> 个主题</span>
+    <div class="sort" id="sort" role="group" aria-label="排序">
+      <span>排序</span>
+      <button type="button" data-sort="last" aria-pressed="true">最后回复时间</button>
+      <button type="button" data-sort="replies" aria-pressed="false">回复数</button>
+    </div>
+  </section>
+
+  <ul class="thread-list" id="thread-list"></ul>
+
+  <div class="empty" id="empty" hidden>
+    <p>当前筛选下没有主题。</p>
+    <button type="button" class="btn ghost" id="reset-filters">清除筛选</button>
+  </div>
+</main>
+
+<script src="src/threads_data.js"></script>
+<script src="src/forum_store.js"></script>
+<script>
+(function () {
+  "use strict";
+  var store = window.ForumStore;
+  var boardSelect = document.getElementById("board-filter");
+  var openOnly = document.getElementById("open-only");
+  var hitCount = document.getElementById("hit-count");
+  var sortButtons = document.querySelectorAll("[data-sort]");
+  var listEl = document.getElementById("thread-list");
+  var emptyEl = document.getElementById("empty");
+  var resetBtn = document.getElementById("reset-filters");
+  var sortKey = "last";
+
+  store.getBoards().forEach(function (board) {
+    var option = document.createElement("option");
+    option.value = board;
+    option.textContent = board;
+    boardSelect.appendChild(option);
+  });
+
+  function render() {
+    var board = boardSelect.value;
+    var hits = store.getThreads().filter(function (thread) {
+      if (board && thread.board !== board) return false;
+      if (openOnly.checked && thread.solved) return false;
+      return true;
+    });
+    var sorted = store.sortThreads(hits, sortKey);
+    hitCount.textContent = String(sorted.length);
+    listEl.innerHTML = sorted.map(function (thread) { return store.rowHtml(thread); }).join("");
+    listEl.hidden = sorted.length === 0;
+    emptyEl.hidden = sorted.length > 0;
+  }
+
+  function setSort(button) {
+    sortKey = button.getAttribute("data-sort");
+    Array.prototype.forEach.call(sortButtons, function (b) {
+      b.setAttribute("aria-pressed", b === button ? "true" : "false");
+    });
+    render();
+  }
+
+  boardSelect.addEventListener("change", render);
+  openOnly.addEventListener("change", render);
+  Array.prototype.forEach.call(sortButtons, function (button) {
+    button.addEventListener("click", function () { setSort(button); });
+  });
+  resetBtn.addEventListener("click", function () {
+    boardSelect.value = "";
+    openOnly.checked = false;
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

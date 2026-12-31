@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+<rect width="600" height="400" fill="#eceaf2"/>
+<circle cx="345" cy="139" r="141" fill="#bdb5d3" opacity="0.55"/>
+<circle cx="166" cy="26" r="6" fill="#bdb5d3" opacity="0.5"/>
+<circle cx="492" cy="271" r="7" fill="#bdb5d3" opacity="0.5"/>
+<circle cx="252" cy="380" r="4" fill="#bdb5d3" opacity="0.5"/>
+<circle cx="50" cy="371" r="4" fill="#bdb5d3" opacity="0.5"/>
+<circle cx="262" cy="91" r="3" fill="#bdb5d3" opacity="0.5"/>
+<circle cx="295" cy="125" r="6" fill="#bdb5d3" opacity="0.5"/>
+<circle cx="218" cy="355" r="3" fill="#bdb5d3" opacity="0.5"/>
+<circle cx="121" cy="109" r="7" fill="#bdb5d3" opacity="0.5"/>
+<circle cx="116" cy="361" r="7" fill="#bdb5d3" opacity="0.5"/>
+<circle cx="188" cy="49" r="3" fill="#bdb5d3" opacity="0.5"/>
+<circle cx="574" cy="262" r="7" fill="#bdb5d3" opacity="0.5"/>
+<circle cx="533" cy="92" r="4" fill="#bdb5d3" opacity="0.5"/>
+<circle cx="158" cy="155" r="6" fill="#bdb5d3" opacity="0.5"/>
+<circle cx="515" cy="224" r="7" fill="#bdb5d3" opacity="0.5"/>
+<circle cx="78" cy="339" r="6" fill="#bdb5d3" opacity="0.5"/>
+<circle cx="258" cy="354" r="5" fill="#bdb5d3" opacity="0.5"/>
+<polygon points="346.8,227.0 300.0,254.0 253.2,227.0 253.2,173.0 300.0,146.0 346.8,173.0" fill="#bdb5d3" stroke="#2a2636" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="249.8,227.0 203.0,254.0 156.2,227.0 156.2,173.0 203.0,146.0 249.8,173.0" fill="#5b4b7a" stroke="#2a2636" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="443.8,227.0 397.0,254.0 350.2,227.0 350.2,173.0 397.0,146.0 443.8,173.0" fill="#5b4b7a" stroke="#2a2636" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="298.3,143.0 251.5,170.0 204.7,143.0 204.7,89.0 251.5,62.0 298.3,89.0" fill="#ffffff" stroke="#2a2636" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="395.3,143.0 348.5,170.0 301.7,143.0 301.7,89.0 348.5,62.0 395.3,89.0" fill="#ffffff" stroke="#2a2636" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="298.3,311.0 251.5,338.0 204.7,311.0 204.7,257.0 251.5,230.0 298.3,257.0" fill="#ffffff" stroke="#2a2636" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="395.3,311.0 348.5,338.0 301.7,311.0 301.7,257.0 348.5,230.0 395.3,257.0" fill="#bdb5d3" stroke="#2a2636" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="300.0" cy="200.0" r="18" fill="#2a2636"/>
+<circle cx="300.0" cy="200.0" r="7" fill="#ffffff"/>
+</svg>

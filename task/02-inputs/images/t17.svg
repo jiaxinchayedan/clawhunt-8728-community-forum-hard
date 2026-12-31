@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+<rect width="600" height="400" fill="#f5ebe0"/>
+<circle cx="439" cy="103" r="155" fill="#e0b999" opacity="0.55"/>
+<circle cx="224" cy="72" r="7" fill="#e0b999" opacity="0.5"/>
+<circle cx="30" cy="286" r="6" fill="#e0b999" opacity="0.5"/>
+<circle cx="306" cy="307" r="4" fill="#e0b999" opacity="0.5"/>
+<circle cx="32" cy="255" r="5" fill="#e0b999" opacity="0.5"/>
+<circle cx="178" cy="137" r="4" fill="#e0b999" opacity="0.5"/>
+<circle cx="432" cy="182" r="3" fill="#e0b999" opacity="0.5"/>
+<circle cx="113" cy="171" r="4" fill="#e0b999" opacity="0.5"/>
+<circle cx="323" cy="38" r="5" fill="#e0b999" opacity="0.5"/>
+<circle cx="561" cy="173" r="4" fill="#e0b999" opacity="0.5"/>
+<circle cx="217" cy="240" r="5" fill="#e0b999" opacity="0.5"/>
+<circle cx="48" cy="59" r="6" fill="#e0b999" opacity="0.5"/>
+<circle cx="567" cy="304" r="6" fill="#e0b999" opacity="0.5"/>
+<circle cx="203" cy="131" r="4" fill="#e0b999" opacity="0.5"/>
+<circle cx="68" cy="31" r="7" fill="#e0b999" opacity="0.5"/>
+<circle cx="463" cy="34" r="7" fill="#e0b999" opacity="0.5"/>
+<circle cx="189" cy="303" r="3" fill="#e0b999" opacity="0.5"/>
+<ellipse cx="300" cy="322" rx="176" ry="18" fill="#e0b999" opacity="0.6"/>
+<g transform="rotate(-14 228 212)">
+<rect x="160.0" y="144.0" width="136" height="136" rx="24.5" fill="#ffffff" stroke="#3a2a1f" stroke-width="3"/>
+<circle cx="198.1" cy="182.1" r="11.6" fill="#b3541e"/>
+<circle cx="257.9" cy="182.1" r="11.6" fill="#b3541e"/>
+<circle cx="198.1" cy="241.9" r="11.6" fill="#b3541e"/>
+<circle cx="257.9" cy="241.9" r="11.6" fill="#b3541e"/>
+</g>
+<g transform="rotate(12 376 228)">
+<rect x="316.0" y="168.0" width="120" height="120" rx="21.6" fill="#b3541e" stroke="#3a2a1f" stroke-width="3"/>
+<circle cx="349.6" cy="201.6" r="10.2" fill="#ffffff"/>
+<circle cx="402.4" cy="201.6" r="10.2" fill="#ffffff"/>
+<circle cx="349.6" cy="254.4" r="10.2" fill="#ffffff"/>
+<circle cx="402.4" cy="254.4" r="10.2" fill="#ffffff"/>
+</g>
+</svg>
